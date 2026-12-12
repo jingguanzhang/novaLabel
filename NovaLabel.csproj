@@ -25,6 +25,7 @@
       <LogicalName>HostBridge.js</LogicalName>
     </EmbeddedResource>
     <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Net.Http" />
     <Content Include="app.config.json;wwwroot\**\*;icons\**\*;weight\**\*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
