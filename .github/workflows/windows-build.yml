@@ -33,8 +33,28 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          msbuild NovaLabel.csproj /restore /m /p:Configuration=Release /p:Platform=${{ matrix.arch }} /p:PlatformTarget=${{ matrix.arch }} /verbosity:minimal
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Path 'artifacts\logs' -Force | Out-Null
+          msbuild NovaLabel.csproj /restore /m /p:Configuration=Release /p:Platform=${{ matrix.arch }} /p:PlatformTarget=${{ matrix.arch }} /verbosity:normal "/flp:logfile=artifacts\logs\msbuild-${{ matrix.arch }}.log;verbosity=normal"
+          $buildExitCode = $LASTEXITCODE
+          if ($buildExitCode -ne 0) {
+            $log = "artifacts\logs\msbuild-${{ matrix.arch }}.log"
+            $details = @(Select-String -Path $log -Pattern 'error [A-Z]+[0-9]+' | ForEach-Object { $_.Line } | Select-Object -Last 40)
+            if ($details.Count -eq 0) { $details = @(Get-Content $log -Tail 60) }
+            $report = $details -join "`n"
+            "### MSBuild failure (${{ matrix.arch }})`n`n$report`n" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+            $annotation = $report -replace '%', '%25' -replace '\r', '%0D' -replace '\n', '%0A'
+            Write-Output "::error title=MSBuild failed (${{ matrix.arch }})::$annotation"
+            exit $buildExitCode
+          }
+
+      - name: Upload MSBuild log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: NovaLabel-MSBuild-log-${{ matrix.arch }}
+          path: artifacts/logs/msbuild-${{ matrix.arch }}.log
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Assemble distributable folder
         shell: pwsh
