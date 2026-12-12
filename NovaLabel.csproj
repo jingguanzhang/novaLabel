@@ -3,8 +3,11 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net48</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
-    <PlatformTarget>x86</PlatformTarget>
-    <Prefer32Bit>true</Prefer32Bit>
+    <Platforms>x86;x64</Platforms>
+    <PlatformTarget Condition="'$(PlatformTarget)' == '' and '$(Platform)' == 'x64'">x64</PlatformTarget>
+    <PlatformTarget Condition="'$(PlatformTarget)' == ''">x86</PlatformTarget>
+    <Prefer32Bit Condition="'$(PlatformTarget)' == 'x86'">true</Prefer32Bit>
+    <Prefer32Bit Condition="'$(PlatformTarget)' == 'x64'">false</Prefer32Bit>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <LangVersion>latest</LangVersion>
     <RootNamespace>WebView2FastTemplate</RootNamespace>
@@ -18,13 +21,17 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="src\**\*.cs" />
+    <EmbeddedResource Include="src\host-bridge.js">
+      <LogicalName>HostBridge.js</LogicalName>
+    </EmbeddedResource>
     <Reference Include="System.Web.Extensions" />
-    <Content Include="app.config.json;wwwroot\**\*;icons\**\*">
+    <Reference Include="System.Net.Http" />
+    <Content Include="app.config.json;wwwroot\**\*;icons\**\*;weight\**\*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <None Include="HOST-API.md;README.md" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4258.31" />
   </ItemGroup>
 </Project>

@@ -49,7 +49,7 @@ namespace WebView2FastTemplate
             //    必须放在最前面，在任何 WebView2 相关代码被 JIT 之前执行。
             if (!IsDiagnosticMode(args) && !RuntimeGuard.EnsureNet48()) return 5;
 
-            // 1. Register AssemblyResolve & extract native x86 WebView2Loader.dll BEFORE any method referencing WebView2 is JIT-compiled
+            // 1. Resolve the architecture-matched WebView2 loader before initializing WebView2.
             NativeLoader.Initialize();
             HostDiagnostics.Install(NativeLoader.AppDataRoot);
             long loaderReadyUs = ElapsedMicroseconds(bootClock);
@@ -224,8 +224,8 @@ namespace WebView2FastTemplate
 
             int failures = 0;
             Action<bool,string> check=(ok,label)=>{ Console.WriteLine((ok?"PASS ":"FAIL ")+label);if(!ok)failures++; };
-            check(IntPtr.Size==4,"x86 process");
-            check(FastResourceHost.IsInitialized,"embedded resource host");
+            check(IntPtr.Size == (Environment.Is64BitProcess ? 8 : 4), (Environment.Is64BitProcess ? "x64" : "x86") + " process");
+            check(FastResourceHost.IsInitialized,"wwwroot asset host");
             check(ReadEmbeddedText(GeneratedAppManifest.StartPage)!=null,"configured start page");
             var assembly=Assembly.GetExecutingAssembly();
             using(var bridge=assembly.GetManifestResourceStream("HostBridge.js"))check(bridge!=null,"independent HostBridge helper");

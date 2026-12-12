@@ -915,7 +915,7 @@ namespace WebView2FastTemplate
 
             string json = string.Format(
                 System.Globalization.CultureInfo.InvariantCulture,
-                "{{\"type\":\"metrics\",\"loaderReadyMs\":{0:F2},\"resourceMapMs\":{1:F2},\"windowShownMs\":{2:F2},\"webviewEnvMs\":{3:F2},\"navStartMs\":{4:F2},\"uptimeMs\":{5:F2},\"virtualHost\":\"https://{6}\",\"totalAssets\":{7},\"totalBytes\":{8},\"workingSetMb\":{9},\"arch\":\"x86 (32-bit)\",\"clr\":\"{10}\",\"os\":\"{11}\",\"splashMode\":\"{12}\",\"windowState\":\"{13}\",\"frameless\":{14},\"disableDevMode\":{15},\"packageName\":\"{16}\",\"allowMultiInstance\":{17}}}",
+                "{{\"type\":\"metrics\",\"loaderReadyMs\":{0:F2},\"resourceMapMs\":{1:F2},\"windowShownMs\":{2:F2},\"webviewEnvMs\":{3:F2},\"navStartMs\":{4:F2},\"uptimeMs\":{5:F2},\"virtualHost\":\"https://{6}\",\"totalAssets\":{7},\"totalBytes\":{8},\"workingSetMb\":{9},\"clr\":\"{10}\",\"os\":\"{11}\",\"splashMode\":\"{12}\",\"windowState\":\"{13}\",\"frameless\":{14},\"disableDevMode\":{15},\"packageName\":\"{16}\",\"allowMultiInstance\":{17},\"arch\":\"{18}\"}}",
                 _loaderReadyUs / 1000.0,
                 _resourceReadyUs / 1000.0,
                 _windowShownUs / 1000.0,
@@ -933,7 +933,8 @@ namespace WebView2FastTemplate
                 GeneratedAppManifest.Frameless ? "true" : "false",
                 GeneratedAppManifest.DisableDevMode ? "true" : "false",
                 EscapeJson(GeneratedAppManifest.PackageName),
-                GeneratedAppManifest.AllowMultiInstance ? "true" : "false");
+                GeneratedAppManifest.AllowMultiInstance ? "true" : "false",
+                Environment.Is64BitProcess ? "x64 (64-bit)" : "x86 (32-bit)");
 
             _webView.CoreWebView2.PostWebMessageAsJson(json);
         }
@@ -1096,7 +1097,7 @@ namespace WebView2FastTemplate
                     int top = card.Top + 20;
                     g.DrawString(GeneratedAppManifest.WindowTitle + " — Native Host Diagnostic Mode", titleFont, brushTitle, left, top);
                     top += 38;
-                    g.DrawString("Architecture     : x86 (32-bit PE32, IntPtr.Size = " + IntPtr.Size + ") | SplashMode=" + GeneratedAppManifest.SplashModeName, subFont, brushAccent, left, top);
+                    g.DrawString("Architecture     : " + (Environment.Is64BitProcess ? "x64 (64-bit)" : "x86 (32-bit)") + " (IntPtr.Size = " + IntPtr.Size + ") | SplashMode=" + GeneratedAppManifest.SplashModeName, subFont, brushAccent, left, top);
                     top += 24;
                     g.DrawString(string.Format("Startup Timing   : NativeLoader {0:F2} ms | ZeroCopy VFS {1:F2} ms | Window {2:F2} ms",
                         _loaderReadyUs / 1000.0, _resourceReadyUs / 1000.0, _windowShownUs / 1000.0), subFont, brushSub, left, top);

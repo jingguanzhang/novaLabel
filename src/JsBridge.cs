@@ -536,10 +536,11 @@ namespace WebView2FastTemplate
         public string GetHostVersion()
         {
             return string.Format(
-                "{{\"appName\":\"{0}\",\"packageName\":\"{1}\",\"version\":\"{2}\",\"arch\":\"x86\",\"clr\":\"{3}\",\"frameless\":{4},\"allowMultiInstance\":{5}}}",
+                "{{\"appName\":\"{0}\",\"packageName\":\"{1}\",\"version\":\"{2}\",\"arch\":\"{3}\",\"clr\":\"{4}\",\"frameless\":{5},\"allowMultiInstance\":{6}}}",
                 HostJson.Escape(GeneratedAppManifest.AppName),
                 HostJson.Escape(GeneratedAppManifest.PackageName),
                 GeneratedAppManifest.AppVersion,
+                Environment.Is64BitProcess ? "x64" : "x86",
                 Environment.Version,
                 GeneratedAppManifest.Frameless ? "true" : "false",
                 GeneratedAppManifest.AllowMultiInstance ? "true" : "false");
