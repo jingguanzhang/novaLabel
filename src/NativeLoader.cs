@@ -27,18 +27,16 @@ namespace WebView2FastTemplate
             string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             _appDataRoot = Path.Combine(string.IsNullOrEmpty(local) ? Path.GetTempPath() : local, GeneratedAppManifest.PackageName);
             string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+            string architecture = Environment.Is64BitProcess ? "x64" : "x86";
             string[] candidates = {
                 Path.Combine(baseDir, "WebView2Loader.dll"),
-                Path.Combine(baseDir, "x86", "WebView2Loader.dll"),
-                Path.Combine(baseDir, "runtimes", "win-x86", "native", "WebView2Loader.dll")
+                Path.Combine(baseDir, architecture, "WebView2Loader.dll"),
+                Path.Combine(baseDir, "runtimes", "win-" + architecture, "native", "WebView2Loader.dll")
             };
             foreach (string path in candidates)
                 if (File.Exists(path)) { _nativeLoaderPath = path; break; }
             if (_nativeLoaderPath == null)
-            {
-                string runtime = Path.Combine(baseDir, "runtimes", "win-x86", "native");
-                _nativeLoaderPath = Path.Combine(runtime, "WebView2Loader.dll");
-            }
+                _nativeLoaderPath = Path.Combine(baseDir, "runtimes", "win-" + architecture, "native", "WebView2Loader.dll");
             if (File.Exists(_nativeLoaderPath))
             {
                 SetDllDirectoryW(Path.GetDirectoryName(_nativeLoaderPath));
