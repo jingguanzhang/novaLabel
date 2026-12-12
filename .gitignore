@@ -1,0 +1,9 @@
+# Visual Studio / MSBuild output
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+
+# Generated desktop diagnostics
+*.log

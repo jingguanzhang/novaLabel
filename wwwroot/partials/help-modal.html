@@ -1,0 +1,156 @@
+<!-- ===== 帮助与关于弹窗 ===== -->
+<div id="help-modal" class="fixed inset-0 z-[300] bg-black/50 hidden flex items-center justify-center">
+  <div class="bg-white rounded-xl shadow-2xl w-[900px] h-[90vh] flex flex-col overflow-hidden">
+    <!-- 弹窗头部与 Tab 栏 -->
+    <div class="px-5 border-b border-slate-200 flex flex-col shrink-0 bg-white">
+      <div class="flex items-center justify-between w-full h-12">
+        <h2 class="lt-modal-title"><i class="ri-information-line"></i>帮助与关于</h2>
+        <button type="button" onclick="editor.ui.closeHelpModal()" class="lt-modal-close" title="关闭">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <!-- Tabs -->
+      <div class="flex gap-6 justify-around">
+        <button id="tab-btn-help" onclick="editor.ui.switchHelpTab('help')"
+          class="flex-1 px-1 py-2 text-xs font-semibold border-b-2 border-blue-500 text-blue-600 transition-colors">使用帮助</button>
+        <button id="tab-btn-about" onclick="editor.ui.switchHelpTab('about')"
+          class="flex-1 px-1 py-2 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-colors">
+          关于应用
+        </button>
+      </div>
+    </div>
+
+    <!-- 内容区域 -->
+    <div class="overflow-y-auto px-6 py-5 relative h-full">
+      <div id="help-content-panel" class="space-y-6 block">
+        <div>
+          <h3 class="lt-section-title mb-2 flex items-center gap-1.5"><i
+              class="ri-information-line text-blue-400"></i> 应用简介</h3>
+          <p class="text-sm text-slate-500 leading-relaxed">NovaLabel
+            是一款开源、免费的条码标签排版打印工具。支持新建/打开标签文件、拖拽添加元素、绑定数据源批量打印，以及导出高清 PDF 打印文件。</p>
+        </div>
+        <div>
+          <h3 class="lt-section-title mb-2 flex items-center gap-1.5"><i
+              class="ri-route-line text-blue-400"></i> 基本使用流程</h3>
+          <ol class="text-sm text-slate-500 space-y-1.5 pl-4 list-decimal leading-relaxed ml-[2em]">
+            <li>点击「新建空白标签」设置标签尺寸，或「打开本地标签」加载已有文件</li>
+            <li>使用左侧工具栏添加文本、条码、二维码、图像等元素</li>
+            <li>在右侧属性面板调整元素样式、位置和大小</li>
+            <li>如需批量打印，点击工具栏「数据源」导入 Excel 数据并绑定字段</li>
+            <li>点击工具栏「打印」预览并导出 PDF，或直接打印</li>
+          </ol>
+        </div>
+        <div>
+          <h3 class="lt-section-title mb-3 flex items-center gap-1.5"><i
+              class="ri-keyboard-line text-blue-400"></i> 快捷键列表</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="space-y-1.5">
+              <p class="lt-section-title mb-2">编辑操作</p>
+              <div class="flex items-center justify-between bg-slate-50 rounded-lg px-3 py-1.5">
+                <span class="text-xs text-slate-600">撤销</span>
+                <kbd
+                  class="text-xs bg-white border border-slate-200 rounded-md px-1.5 py-0.5 font-mono text-slate-500 shadow-sm">Ctrl
+                  + Z</kbd>
+              </div>
+              <div class="flex items-center justify-between bg-slate-50 rounded-lg px-3 py-1.5">
+                <span class="text-xs text-slate-600">重做</span>
+                <kbd
+                  class="text-xs bg-white border border-slate-200 rounded-md px-1.5 py-0.5 font-mono text-slate-500 shadow-sm">Ctrl
+                  + Y</kbd>
+              </div>
+              <div class="flex items-center justify-between bg-slate-50 rounded-lg px-3 py-1.5">
+                <span class="text-xs text-slate-600">复制</span>
+                <kbd
+                  class="text-xs bg-white border border-slate-200 rounded-md px-1.5 py-0.5 font-mono text-slate-500 shadow-sm">Ctrl
+                  + C</kbd>
+              </div>
+              <div class="flex items-center justify-between bg-slate-50 rounded-lg px-3 py-1.5">
+                <span class="text-xs text-slate-600">粘贴</span>
+                <kbd
+                  class="text-xs bg-white border border-slate-200 rounded-md px-1.5 py-0.5 font-mono text-slate-500 shadow-sm">Ctrl
+                  + V</kbd>
+              </div>
+              <div class="flex items-center justify-between bg-slate-50 rounded-lg px-3 py-1.5">
+                <span class="text-xs text-slate-600">删除元素</span>
+                <kbd
+                  class="text-xs bg-white border border-slate-200 rounded-md px-1.5 py-0.5 font-mono text-slate-500 shadow-sm">Delete</kbd>
+              </div>
+              <div class="flex items-center justify-between bg-slate-50 rounded-lg px-3 py-1.5">
+                <span class="text-xs text-slate-600">全选</span>
+                <kbd
+                  class="text-xs bg-white border border-slate-200 rounded-md px-1.5 py-0.5 font-mono text-slate-500 shadow-sm">Ctrl
+                  + A</kbd>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <p class="lt-section-title mb-2">文件 &amp; 视图</p>
+              <div class="flex items-center justify-between bg-slate-50 rounded-lg px-3 py-1.5">
+                <span class="text-xs text-slate-600">保存</span>
+                <kbd
+                  class="text-xs bg-white border border-slate-200 rounded-md px-1.5 py-0.5 font-mono text-slate-500 shadow-sm">Ctrl
+                  + S</kbd>
+              </div>
+              <div class="flex items-center justify-between bg-slate-50 rounded-lg px-3 py-1.5">
+                <span class="text-xs text-slate-600">放大视图</span>
+                <kbd
+                  class="text-xs bg-white border border-slate-200 rounded-md px-1.5 py-0.5 font-mono text-slate-500 shadow-sm">Ctrl
+                  + 滚轮↑</kbd>
+              </div>
+              <div class="flex items-center justify-between bg-slate-50 rounded-lg px-3 py-1.5">
+                <span class="text-xs text-slate-600">缩小视图</span>
+                <kbd
+                  class="text-xs bg-white border border-slate-200 rounded-md px-1.5 py-0.5 font-mono text-slate-500 shadow-sm">Ctrl
+                  + 滚轮↓</kbd>
+              </div>
+              <div class="flex items-center justify-between bg-slate-50 rounded-lg px-3 py-1.5">
+                <span class="text-xs text-slate-600">平移画布</span>
+                <kbd
+                  class="text-xs bg-white border border-slate-200 rounded-md px-1.5 py-0.5 font-mono text-slate-500 shadow-sm">鼠标中键拖拽</kbd>
+              </div>
+              <div class="flex items-center justify-between bg-slate-50 rounded-lg px-3 py-1.5">
+                <span class="text-xs text-slate-600">微调位置</span>
+                <kbd
+                  class="text-xs bg-white border border-slate-200 rounded-md px-1.5 py-0.5 font-mono text-slate-500 shadow-sm">方向键</kbd>
+              </div>
+              <div class="flex items-center justify-between bg-slate-50 rounded-lg px-3 py-1.5">
+                <span class="text-xs text-slate-600">适应窗口</span>
+                <kbd
+                  class="text-xs bg-white border border-slate-200 rounded-md px-1.5 py-0.5 font-mono text-slate-500 shadow-sm">双击标尺角</kbd>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- 面板 2：关于 -->
+      <div id="about-content-panel" class="hidden h-full flex flex-col my-3 items-center justify-center text-center">
+        <div class="w-24 h-24 mb-4 bg-slate-50 rounded-xl flex items-center justify-center shadow-sm">
+          <img src="./static/icon.svg" class="w-16 h-16 opacity-90" />
+        </div>
+        <h3 class="text-xl font-semibold text-slate-800 mb-2">NovaLabel</h3>
+        <p id="about-version-text" class="text-xs font-semibold text-blue-600 mb-8 bg-blue-50 p-2 px-3 rounded-full shadow-sm">当前版本: v1.0.0</p>
+        <div class="text-sm text-slate-500 text-center leading-8 text-justify px-3">
+          <p class="indent-8 leading-relaxed">本应用为<strong>完全免费</strong>的程序，仅供个人用户自用或企业单位内部生产经营目的使用。
+            用户无需支付任何费用。如果您通过电商平台、闲鱼或其他任何渠道付费购买或获得本应用，请及时联系卖家要求退款，本应用作者从未授权任何第三方进行收费销售。</p>
+          <ul class="list-disc ml-[2em] my-2">
+            <li><span class="text-red-500 font-semibold border-red-200 pb-0.5">禁止 </span>将本应用用于任何形式的商业销售或倒卖;</li>
+            <li><span class="text-red-500 font-semibold border-red-200 pb-0.5">禁止 </span>将本应用用于出租、租赁或任何其他有偿使用行为;</li>
+            <li><span class="text-red-500 font-semibold border-red-200 pb-0.5">禁止 </span>将本应用进行反编译、逆向工程、破解或任何形式的反向分析;</li>
+            <li><span class="text-red-500 font-semibold border-red-200 pb-0.5">禁止 </span>将本应修改后进行分发、传播、上传网络或二次开发、封装；</li>
+            <li><span class="text-red-500 font-semibold border-red-200 pb-0.5">禁止 </span>将本应用用于包括但不限于上述行为的任何其他商业性再利用行为。
+            </li>
+          </ul>
+          <p>版权所有 © 2026 NovaLabel 保留所有权利</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-6 py-3 border-t border-slate-100 bg-slate-50 flex justify-end shrink-0">
+      <button id="btn-check-update" onclick="editor.checkAppUpdate(true)"
+        class="text-xs text-blue-500 hover:text-blue-700 font-semibold flex items-center gap-1.5 px-4 py-2 border border-blue-200 rounded-lg hover:bg-blue-50 cursor-pointer">
+        检查更新
+      </button>
+      <button onclick="editor.ui.closeHelpModal()"
+        class="ml-auto px-5 py-2 text-xs bg-white border border-slate-300 text-slate-500 rounded-lg hover:bg-slate-100 transition font-medium">关闭</button>
+    </div>
+  </div>
+</div>

@@ -1,135 +1,37 @@
-# NovaLabel
+# NovaLabel 2.0
 
-一个在浏览器中运行的条码标签设计与打印工具。无需安装、无需后端，打开网页即可设计标签、导入 Excel 数据批量生成，并打印或导出 PDF。
+NovaLabel 是一款基于网页界面与 C# / WebView2 桌面宿主的条码标签设计和打印工具。2.0 源码包含可编辑的网页资源与可直接由 Visual Studio 打开的 Windows 工程；不再依赖仓库内置打包器或便携式 dotnet 编译器。
 
-> 本仓库为网页版（旧版）。# NovaLabel
+## 使用 Visual Studio 运行
 
-一个在浏览器中运行的条码标签设计与打印工具。无需安装、无需后端，打开网页即可设计标签、导入 Excel 数据批量生成，并打印或导出 PDF。
+1. 使用 Windows 上的 Visual Studio 2022 打开 `NovaLabel.csproj`。
+2. 安装 **.NET Framework 4.8 Developer Pack**（目标框架）和 NuGet 包恢复所需的网络连接。
+3. 选择 `x86` 配置并运行。首次构建会通过 NuGet 还原 `Microsoft.Web.WebView2`。
+4. 运行电脑需要安装 **Microsoft Edge WebView2 Runtime**。程序输出目录需要保留 `app.config.json`、`wwwroot/` 和 `icons/`；项目已配置在构建时复制这些文件。
 
-> 本仓库为网页版（旧版）。
+也可以在 Visual Studio 的“生成”菜单中执行“还原 NuGet 程序包”，然后生成或启动项目。网页文件在 `wwwroot/` 下，C# 宿主源码在 `src/` 下，应用窗口和运行设置在 `app.config.json` 中。
 
-## 功能
+## 主要能力
 
-### 标签设计
-- 元素：文本、段落文本、表格、条码、二维码（QR / DataMatrix / PDF417 等）、图像、图标、矩形、圆形、线条
-- 图标素材库，支持按名称、拼音或分类搜索
-- 对齐：左 / 水平居中 / 右 / 顶 / 垂直居中 / 底，水平等距、垂直等距
-- 编辑：组合 / 取消组合、上移 / 下移一层、水平 / 垂直翻转、旋转 45°
-- 表格：插入 / 删除行列，单元格可绑定数据
-- 标签背景图片；可读取系统本地字体
-- 撤销 / 重做、复制 / 粘贴、画布缩放与适应窗口
+- 可视化设计文本、表格、图形、图片、条码和二维码标签
+- 导入 Excel / CSV 数据并批量生成标签
+- 标签文件编辑、数据变量、打印预览及 PDF 导出
+- C# 桌面宿主提供原生文件对话框、打印/文件能力、WebView2 窗口桥接等功能
 
-### 数据与变量
-- 数据源：导入 Excel（.xlsx）/ CSV，可选工作表、首行作为标题，每行生成一张标签
-- 全局变量：一次定义，多处引用
-- 数据绑定片段：固定文本、数据源字段、自定义变量、序列号、当前日期、当前时间，可自由组合
-
-### 打印与导出
-- 打印预览：单标签模式与打印排版模式（整张纸排布多张标签）
-- 打印方向（默认 / 翻转 180°）、多列打印、打印偏移、打印范围
-- 导出 PDF
-
-### 文件
-- 标签文件为 .lblt，可新建、打开、保存、另存为
-- 欢迎页显示最近打开的文件
-- 新建时可设置标签尺寸、纸张尺寸与方向（卷式标签纸 / 标准标签纸）
-
-## 使用方法
-
-1. 下载或克隆本仓库：
-   ```bash
-   git clone https://github.com/jingguanzhang/novaLabel.git
-   ```
-2. 用 Chrome 或 Edge 打开 `index.html`，或部署到任意静态网站服务器（如 GitHub Pages）后访问。
-3. 在欢迎页点击“新建空白标签”开始设计。
-
-> 提示：保存文件和读取本地字体需要浏览器授权，弹窗时请点击“允许”。建议使用最新版 Chrome / Edge。
-
-## 快捷键
-
-| 操作 | 快捷键 |
-| --- | --- |
-| 撤销 | Ctrl + Z |
-| 重做 | Ctrl + Y |
-| 复制 | Ctrl + C |
-| 粘贴 | Ctrl + V |
-| 删除 | Delete |
-
-更多快捷键请在软件内打开“帮助与快捷键”查看。
-
-## 目录结构
+## 目录
 
 ```text
-novaLabel/
-├── index.html   # 主程序（单页应用）
-├── static/      # 脚本、样式、字体与图标索引
-└── icons/       # 图标素材库
+NovaLabel/
+├── NovaLabel.csproj  # Visual Studio Windows 工程
+├── app.config.json   # 应用名称、窗口和 WebView2 配置
+├── src/              # C# 桌面宿主及 HostBridge 前端桥接源码
+├── wwwroot/          # 网页应用与随附前端库
+├── icons/            # 图标资源库
+└── HOST-API.md       # 桌面宿主 API 说明
 ```
 
-## 依赖
+## 注意
 
-全部已随仓库提供（位于 `static/`），可离线使用：
-[Fabric.js](https://github.com/fabricjs/fabric.js)（画布）、[bwip-js](https://github.com/metafloor/bwip-js)（条码 / 二维码）、[SheetJS](https://github.com/SheetJS/sheetjs)（Excel）、[jsPDF](https://github.com/parallax/jsPDF)（PDF）、[Day.js](https://github.com/iamkun/dayjs)（日期）、[Tailwind CSS](https://tailwindcss.com)、[Remix Icon](https://remixicon.com)。
-
-## 功能
-
-### 标签设计
-- 元素：文本、段落文本、表格、条码、二维码（QR / DataMatrix / PDF417 等）、图像、图标、矩形、圆形、线条
-- 图标素材库，支持按名称、拼音或分类搜索
-- 对齐：左 / 水平居中 / 右 / 顶 / 垂直居中 / 底，水平等距、垂直等距
-- 编辑：组合 / 取消组合、上移 / 下移一层、水平 / 垂直翻转、旋转 45°
-- 表格：插入 / 删除行列，单元格可绑定数据
-- 标签背景图片；可读取系统本地字体
-- 撤销 / 重做、复制 / 粘贴、画布缩放与适应窗口
-
-### 数据与变量
-- 数据源：导入 Excel（.xlsx）/ CSV，可选工作表、首行作为标题，每行生成一张标签
-- 全局变量：一次定义，多处引用
-- 数据绑定片段：固定文本、数据源字段、自定义变量、序列号、当前日期、当前时间，可自由组合
-
-### 打印与导出
-- 打印预览：单标签模式与打印排版模式（整张纸排布多张标签）
-- 打印方向（默认 / 翻转 180°）、多列打印、打印偏移、打印范围
-- 导出 PDF
-
-### 文件
-- 标签文件为 .lblt，可新建、打开、保存、另存为
-- 欢迎页显示最近打开的文件
-- 新建时可设置标签尺寸、纸张尺寸与方向（卷式标签纸 / 标准标签纸）
-
-## 使用方法
-
-1. 下载或克隆本仓库：
-   ```bash
-   git clone https://github.com/jingguanzhang/novaLabel.git
-   ```
-2. 用 Chrome 或 Edge 打开 `index.html`，或部署到任意静态网站服务器（如 GitHub Pages）后访问。
-3. 在欢迎页点击“新建空白标签”开始设计。
-
-> 提示：保存文件和读取本地字体需要浏览器授权，弹窗时请点击“允许”。建议使用最新版 Chrome / Edge。
-
-## 快捷键
-
-| 操作 | 快捷键 |
-| --- | --- |
-| 撤销 | Ctrl + Z |
-| 重做 | Ctrl + Y |
-| 复制 | Ctrl + C |
-| 粘贴 | Ctrl + V |
-| 删除 | Delete |
-
-更多快捷键请在软件内打开“帮助与快捷键”查看。
-
-## 目录结构
-
-```text
-novaLabel/
-├── index.html   # 主程序（单页应用）
-├── static/      # 脚本、样式、字体与图标索引
-└── icons/       # 图标素材库
-```
-
-## 依赖
-
-全部已随仓库提供（位于 `static/`），可离线使用：
-[Fabric.js](https://github.com/fabricjs/fabric.js)（画布）、[bwip-js](https://github.com/metafloor/bwip-js)（条码 / 二维码）、[SheetJS](https://github.com/SheetJS/sheetjs)（Excel）、[jsPDF](https://github.com/parallax/jsPDF)（PDF）、[Day.js](https://github.com/iamkun/dayjs)（日期）、[Tailwind CSS](https://tailwindcss.com)、[Remix Icon](https://remixicon.com)。
+- 此项目面向 Windows x86 桌面应用，不是纯静态网页发布项目。
+- `wwwroot` 资源通过 `https://app.local` 虚拟主机提供；请勿直接用 `file://` 打开其中的 `index.html` 来验证桌面集成。
+- 当前源代码压缩包没有附带 OCR 的 `weight/` 模型目录；若使用依赖该模型的 OCR 功能，需另行配置模型资源。
